@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import {
   Home,
   CreditCard,
@@ -25,60 +26,58 @@ import {
  * — To restyle: edit className on Sidebar, or override --sidebar-* in globals.css
  */
 export function AppSidebar() {
+  const pathname = usePathname()
+
+  const nav = [
+    { href: "/", label: "Home", icon: Home, match: (p: string) => p === "/" },
+    {
+      href: "/cards",
+      label: "Cards",
+      icon: CreditCard,
+      match: (p: string) => p === "/cards",
+    },
+    {
+      href: "/transactions",
+      label: "Transactions",
+      icon: List,
+      match: (p: string) => p === "/transactions",
+    },
+    {
+      href: "/payments",
+      label: "Payments",
+      icon: ArrowLeftRight,
+      match: (p: string) => p === "/payments",
+    },
+    {
+      href: "/recipients",
+      label: "Recipients",
+      icon: Users,
+      match: (p: string) => p === "/recipients",
+    },
+    {
+      href: "/insights",
+      label: "Insights",
+      icon: BarChart3,
+      match: (p: string) => p === "/insights",
+    },
+  ] as const
+
   return (
     <Sidebar className="border-r border-sidebar-border">
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive>
-                  <Link href="/" className="flex items-center gap-3">
-                    <Home className="size-4" />
-                    <span>Home</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/" className="flex items-center gap-3">
-                    <CreditCard className="size-4" />
-                    <span>Cards</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/" className="flex items-center gap-3">
-                    <List className="size-4" />
-                    <span>Transactions</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/" className="flex items-center gap-3">
-                    <ArrowLeftRight className="size-4" />
-                    <span>Payments</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/" className="flex items-center gap-3">
-                    <Users className="size-4" />
-                    <span>Recipients</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/" className="flex items-center gap-3">
-                    <BarChart3 className="size-4" />
-                    <span>Insights</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
+              {nav.map((item) => (
+                <SidebarMenuItem key={item.href}>
+                  <SidebarMenuButton asChild isActive={item.match(pathname)}>
+                    <Link href={item.href} className="flex items-center gap-3">
+                      <item.icon className="size-4" />
+                      <span>{item.label}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

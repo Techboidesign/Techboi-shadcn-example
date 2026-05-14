@@ -4,6 +4,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* -----------------------------------------------------------------------------
+   Wise UI — design tokens (source: src/design-tokens/*.json)
+   Primitives: Wise UI Primitives.json · Semantics: Light.tokens.json / Dark.tokens.json
+   ----------------------------------------------------------------------------- */
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -34,6 +39,12 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-brand-subtle-foreground: var(--brand-subtle-foreground);
+  --color-brand-subtle-hover: var(--brand-subtle-hover);
+  --color-brand-subtle-pressed: var(--brand-subtle-pressed);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -45,87 +56,127 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+  /* Wise shadow · semantic.color.shadow (light: elevation / ambient) */
+  --shadow-sm: var(--shadow-wise-sm);
+  --shadow-md: var(--shadow-wise-md);
+  --shadow-lg: var(--shadow-wise-lg);
 }
 
-/* ==========================================================================
-   DESIGNER NOTE: Theme variables (light mode)
-   All colours use HEX so you can copy values from Figma and paste here.
-   Key variables:
-   — --background / --foreground: page background and text
-   — --primary / --primary-foreground: primary buttons, links, badges (e.g. Wise green)
-   — --secondary, --muted, --accent: secondary UI surfaces
-   — --border, --input, --ring: borders and focus rings
-   — --radius: default border radius (buttons, cards, inputs)
-   — --sidebar-*: sidebar-specific colours
-   ========================================================================== */
+/* —— Primitive palette (gray + brand greens) — aligned with Wise UI Primitives.json —— */
 :root {
-  --radius: 0.625rem;
-  --background: #ffffff;
-  --foreground: #252525;
-  --card: #ffffff;
-  --card-foreground: #252525;
-  --popover: #ffffff;
-  --popover-foreground: #252525;
-  --primary: #343434;
-  --primary-foreground: #fafafa;
-  --secondary: #f5f5f5;
-  --secondary-foreground: #343434;
-  --muted: #f5f5f5;
-  --muted-foreground: #737373;
-  --accent: #f5f5f5;
-  --accent-foreground: #343434;
-  --destructive: #dc2626;
-  --border: #e5e5e5;
-  --input: #e5e5e5;
-  --ring: #a3a3a3;
-  --chart-1: #e07c2e;
-  --chart-2: #2a9d8f;
-  --chart-3: #3d5a80;
-  --chart-4: #e9c46a;
-  --chart-5: #e76f51;
-  --sidebar: #fafafa;
-  --sidebar-foreground: #252525;
-  --sidebar-primary: #343434;
-  --sidebar-primary-foreground: #fafafa;
-  --sidebar-accent: #f5f5f5;
-  --sidebar-accent-foreground: #343434;
-  --sidebar-border: #e5e5e5;
-  --sidebar-ring: #a3a3a3;
+  --wise-gray-50: #ffffff;
+  --wise-gray-100: #f6f7f4;
+  --wise-gray-200: #ecede8;
+  --wise-gray-300: #d7d8d2;
+  --wise-gray-400: #b7b9b4;
+  --wise-gray-500: #8a8d88;
+  --wise-gray-600: #5a5e58;
+  --wise-gray-650: #464745;
+  --wise-gray-700: #2f322d;
+  --wise-gray-800: #161815;
+  --wise-gray-900: #0b0c0a;
+  --wise-bright-green-500: #9ee770;
+  --wise-bright-green-600: #81e143;
+  --wise-bright-green-700: #66cf21;
+  --wise-forest-600: #163300;
+  --wise-forest-700: #002a00;
+  --wise-red-500: #cb2730;
+  --wise-bright-green-100: #d6f9ce;
+  --wise-bright-green-200: #c0f4b6;
+  --wise-bright-green-300: #adef9d;
 }
 
-/* DESIGNER: Dark mode — add class "dark" to <html> to enable; these vars override :root in dark mode */
+/* —— Semantic tokens · Light (Light.tokens.json) —— */
+:root {
+  --radius: 0.75rem;
+  --shadow-wise-sm: 0 1px 2px 0 rgb(11 12 10 / 0.06);
+  --shadow-wise-md: 0 4px 6px -1px rgb(11 12 10 / 0.08);
+  --shadow-wise-lg: 0 10px 20px -5px rgb(11 12 10 / 0.1);
+  --background: var(--wise-gray-50);
+  --foreground: var(--wise-gray-900);
+  --card: var(--wise-gray-50);
+  --card-foreground: var(--wise-gray-900);
+  --popover: var(--wise-gray-50);
+  --popover-foreground: var(--wise-gray-900);
+  /* background.brand.bold + text.brand.bold */
+  --primary: var(--wise-bright-green-500);
+  --primary-foreground: var(--wise-forest-600);
+  --primary-hover: var(--wise-bright-green-600);
+  --primary-pressed: var(--wise-bright-green-700);
+  --secondary: var(--wise-gray-200);
+  --secondary-foreground: var(--wise-gray-900);
+  --muted: var(--wise-gray-100);
+  --muted-foreground: var(--wise-gray-600);
+  --accent: var(--wise-gray-200);
+  --accent-foreground: var(--wise-gray-900);
+  --destructive: var(--wise-red-500);
+  --border: var(--wise-gray-300);
+  --input: var(--wise-gray-300);
+  --ring: var(--wise-forest-600);
+  --chart-1: #ff7a1a;
+  --chart-2: #2cb1ff;
+  --chart-3: #81e143;
+  --chart-4: #ffd400;
+  --chart-5: #c34959;
+  --sidebar: var(--wise-gray-100);
+  --sidebar-foreground: var(--wise-gray-900);
+  --sidebar-primary: var(--wise-bright-green-500);
+  --sidebar-primary-foreground: var(--wise-forest-600);
+  --sidebar-accent: var(--wise-gray-200);
+  --sidebar-accent-foreground: var(--wise-gray-900);
+  --sidebar-border: var(--wise-gray-300);
+  --sidebar-ring: var(--wise-forest-600);
+  /* Figma: background.brand.subtle (secondary CTA) */
+  --brand-subtle: var(--wise-bright-green-100);
+  --brand-subtle-foreground: var(--wise-gray-900);
+  --brand-subtle-hover: var(--wise-bright-green-200);
+  --brand-subtle-pressed: var(--wise-bright-green-300);
+}
+
+/* —— Semantic tokens · Dark (Dark.tokens.json) —— */
 .dark {
-  --background: #252525;
-  --foreground: #fafafa;
-  --card: #343434;
-  --card-foreground: #fafafa;
-  --popover: #343434;
-  --popover-foreground: #fafafa;
-  --primary: #ebebeb;
-  --primary-foreground: #252525;
-  --secondary: #454545;
-  --secondary-foreground: #fafafa;
-  --muted: #454545;
-  --muted-foreground: #a3a3a3;
-  --accent: #454545;
-  --accent-foreground: #fafafa;
-  --destructive: #ef4444;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.15);
-  --ring: #737373;
-  --chart-1: #6366f1;
-  --chart-2: #2dd4bf;
-  --chart-3: #e9c46a;
-  --chart-4: #a78bfa;
-  --chart-5: #f87171;
-  --sidebar: #252525;
-  --sidebar-foreground: #fafafa;
-  --sidebar-primary: #6366f1;
-  --sidebar-primary-foreground: #fafafa;
-  --sidebar-accent: #454545;
-  --sidebar-accent-foreground: #fafafa;
-  --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: #737373;
+  --shadow-wise-sm: 0 1px 2px 0 rgb(11 12 10 / 0.35);
+  --shadow-wise-md: 0 4px 12px -2px rgb(0 0 0 / 0.45);
+  --shadow-wise-lg: 0 12px 28px -4px rgb(0 0 0 / 0.55);
+  --background: var(--wise-gray-900);
+  --foreground: var(--wise-gray-50);
+  /* surface.elevated / floating */
+  --card: var(--wise-gray-800);
+  --card-foreground: var(--wise-gray-50);
+  --popover: var(--wise-gray-700);
+  --popover-foreground: var(--wise-gray-50);
+  --primary: var(--wise-bright-green-500);
+  --primary-foreground: var(--wise-gray-900);
+  --primary-hover: var(--wise-bright-green-600);
+  --primary-pressed: var(--wise-bright-green-700);
+  --secondary: var(--wise-gray-700);
+  --secondary-foreground: var(--wise-gray-50);
+  --muted: var(--wise-gray-800);
+  --muted-foreground: var(--wise-gray-300);
+  --accent: var(--wise-gray-700);
+  --accent-foreground: var(--wise-gray-50);
+  --destructive: var(--wise-red-500);
+  --border: var(--wise-gray-600);
+  --input: var(--wise-gray-600);
+  --ring: var(--wise-bright-green-500);
+  --chart-1: #ff7a1a;
+  --chart-2: #2cb1ff;
+  --chart-3: #9ee770;
+  --chart-4: #ffd400;
+  --chart-5: #ff5baa;
+  --sidebar: var(--wise-gray-900);
+  --sidebar-foreground: var(--wise-gray-50);
+  --sidebar-primary: var(--wise-bright-green-500);
+  --sidebar-primary-foreground: var(--wise-gray-900);
+  --sidebar-accent: var(--wise-gray-700);
+  --sidebar-accent-foreground: var(--wise-gray-50);
+  --sidebar-border: var(--wise-gray-600);
+  --sidebar-ring: var(--wise-bright-green-500);
+  /* Dark: semantic.background.brand.subtle */
+  --brand-subtle: #163300;
+  --brand-subtle-foreground: #ffffff;
+  --brand-subtle-hover: #224d00;
+  --brand-subtle-pressed: #2d6601;
 }
 
 @layer base {
@@ -133,6 +184,6 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
   }
 }
